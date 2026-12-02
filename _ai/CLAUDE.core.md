@@ -18,7 +18,7 @@ l'app n'écrit que son spécifique. `core/` est en lecture seule (hook `daroms-c
 - `app/**` : routes minces, une ligne : `export { default } from '@/features/x/XScreen'`.
 - `src/features/<x>/` : `XScreen.tsx` (UI), `hooks.ts` (logique), `api.ts` (Supabase + TanStack Query), `schema.ts` (zod), `components/`.
 - `src/lib/` fonctions pures testées ; `src/types/db.ts` généré ; `src/generated/` généré (ne pas éditer).
-- `app.manifest.ts` (nom, modules, onglets, écrans) réécrit par la CLI ; `brand.ts` (5 valeurs de marque).
+- `app.manifest.ts` (nom, modules, onglets, écrans) réécrit par la CLI ; `brand.ts` (6 valeurs de marque, dont `direction`).
 - `locales/fr.json`, `locales/en.json` : mêmes clés partout.
 
 ## Règles non négociables (détail : `.claude/rules/`, chargé selon les fichiers)

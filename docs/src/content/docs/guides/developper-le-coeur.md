@@ -11,6 +11,15 @@ On développe le cœur dans son propre dépôt, jamais dans le `core/` d'une app
 bun run check   # tsc, eslint, jest, tests CLI (bun test ./cli), tests Python des hooks
 ```
 
+En intégration continue :
+
+| Workflow | Quand | Ce qu'il vérifie |
+|---|---|---|
+| `ci` | chaque PR, chaque push sur `main` | `bun run check` ; le site de doc se construit, liens et fichiers pour agents vérifiés |
+| `fresh-app` | chaque lundi, à la demande, PR qui touchent `template/`, `modules/`, `packages/`, `generators/`, `cli/` ou les dépendances | `daroms new` (variantes `blank` et `ai-chat`, module `crash`) avec le cœur du commit, puis `daroms doctor` complet (expo-doctor compris) et les tests de l'app |
+
+`fresh-app` attrape ce que les tests du cœur ne voient pas : un correctif d'Expo qui attend d'autres versions de paquets, un module qui ne s'installe plus. Rendre `ci` obligatoire avant fusion : GitHub, Settings, Branches, règle sur `main` avec le contrôle `ci`.
+
 ## Essayer dans une vraie app
 
 ```bash
@@ -61,6 +70,8 @@ Le paquet contient `cli/`, `packages/`, `modules/`, `template/`, `generators/`, 
 3. Sur npmjs.com, paquet `@daromsart/daroms-speed-app` > Settings > Trusted publishing : GitHub Actions, dépôt `daromsartof/daroms-speedapp`, workflow `publish.yml`. Les versions suivantes partent du CI sans jeton.
 
 Sans publication de confiance : créer un jeton npm d'automatisation et l'ajouter au dépôt comme secret `NPM_TOKEN` (`gh secret set NPM_TOKEN`).
+
+Si `publish` échoue à l'étape « Publier » avec `npm error 404 Not Found - PUT` alors que les contrôles passent, npm refuse l'accès : ni publication de confiance configurée pour `publish.yml`, ni `NPM_TOKEN` valide. Le 404 est la réponse de npm à un accès non autorisé, pas un paquet manquant.
 
 ## Documentation en ligne
 

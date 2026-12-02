@@ -13,7 +13,7 @@ Le dépôt `daroms-speed-app` est un **cœur versionné**. Chaque app l'embarque
 
 | Fourni par le cœur (`core/`) | Écrit dans l'app |
 |---|---|
-| Thème, 32 composants, icônes (`@daroms/ui`, `@daroms/theme`) | `brand.ts` : 5 valeurs de marque |
+| Thème, 36 composants, illustrations, icônes (`@daroms/ui`, `@daroms/theme`) | `brand.ts` : 6 valeurs de marque |
 | Client Supabase, erreurs, requêtes (`@daroms/data`) | `src/features/<x>/` : écrans, hooks, `api.ts` |
 | Modules : auth, paiements, push, chat IA, cartes... | `app.manifest.ts` : modules activés, onglets |
 | Générateurs, CLI `daroms`, couche IA (`_ai/`) | `locales/*.json`, `supabase/migrations/` |

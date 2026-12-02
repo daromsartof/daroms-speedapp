@@ -517,6 +517,7 @@ select.code-input option {
   margin: 0;
 }
 .phone {
+  --halo: var(--p-l-halo, none);
   --bg: var(--p-l-bg);
   --card: var(--p-l-card);
   --text: var(--p-l-text);
@@ -532,7 +533,7 @@ select.code-input option {
   overflow: hidden;
   border: 10px solid var(--dsa-ink);
   border-radius: 46px;
-  background: var(--bg);
+  background: var(--halo), var(--bg);
   color: var(--text);
   font-family: var(--p-font);
   font-size: 13px;
@@ -542,6 +543,7 @@ select.code-input option {
     0 30px 60px -30px rgb(10 16 40 / 0.55);
 }
 .phone[data-scheme='dark'] {
+  --halo: var(--p-d-halo, none);
   --bg: var(--p-d-bg);
   --card: var(--p-d-card);
   --text: var(--p-d-text);
@@ -583,6 +585,7 @@ select.code-input option {
   display: grid;
 }
 .p-title {
+  font-family: var(--p-heading-font, inherit);
   font-size: 25px;
   font-weight: var(--p-heading-weight);
   letter-spacing: var(--p-heading-tracking);
@@ -598,9 +601,10 @@ select.code-input option {
 }
 .p-stat,
 .p-card {
-  border: 1px solid var(--line);
+  border: 1px solid var(--p-card-border, var(--line));
   border-radius: var(--p-r-card);
   background: var(--card);
+  box-shadow: var(--p-card-shadow, none);
 }
 .p-stat {
   display: grid;
@@ -609,14 +613,15 @@ select.code-input option {
 }
 .p-stat-brand {
   border-color: transparent;
-  background: var(--p-brand);
-  color: var(--p-on-brand);
+  background: var(--p-fill, var(--p-brand));
+  color: var(--p-on-fill, var(--p-on-brand));
 }
 .p-stat-brand .p-stat-label {
   color: inherit;
   opacity: 0.85;
 }
 .p-stat-value {
+  font-family: var(--p-heading-font, inherit);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -711,8 +716,8 @@ select.code-input option {
   min-height: 42px;
   margin-top: auto;
   border-radius: var(--p-r-button);
-  background: var(--p-brand);
-  color: var(--p-on-brand);
+  background: var(--p-fill, var(--p-brand));
+  color: var(--p-on-fill, var(--p-on-brand));
   font-weight: 600;
 }
 .p-tabs {

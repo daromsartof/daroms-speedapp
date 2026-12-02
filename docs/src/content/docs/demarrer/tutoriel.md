@@ -34,7 +34,7 @@ Détail : [Installation](/demarrer/installation/).
 ## 2. Concevoir et modéliser
 
 5. **Inspiration** (`/daroms-inspire`) : Claude cherche des maquettes et des apps publiées sur Dribbble, Pinterest, Behance, Mobbin et Screens Design, regarde les aperçus (`bun daroms inspire <url>`), propose 2 ou 3 directions et écrit celle que tu choisis dans `app.spec.md > Inspiration`. Il s'en inspire sans rien copier.
-6. **Marque** (`/daroms-brand`) : 5 valeurs dans `brand.ts`, six directions d'icône vérifiées avec `daroms logo`, la choisie installée (`daroms logo --use`). Vérifier `/_dev/kitchen-sink` en clair et en sombre. Voir [Changer la marque](/guides/changer-la-marque/).
+6. **Marque** (`/daroms-brand`) : 6 valeurs dans `brand.ts` (dont la direction artistique), six directions d'icône vérifiées avec `daroms logo`, la choisie installée (`daroms logo --use`). Vérifier `/_dev/kitchen-sink` en clair et en sombre. Voir [Changer la marque](/guides/changer-la-marque/).
 7. **Design** (`/daroms-design`) : wireframes texte par écran dans `app.spec.md`, uniquement avec les composants du [catalogue](/reference/composants/).
 8. **Données** (`/daroms-data`) : `bun daroms g table books --fields "title:text, author:text?, pages:int=0"` crée la migration avec RLS, le schéma zod, les hooks `useBooks`, `useCreateBook`... puis `bun daroms db push`. Voir [Ajouter une table](/guides/ajouter-une-table/).
 

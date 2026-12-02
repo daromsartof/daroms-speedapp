@@ -101,7 +101,7 @@ export default function BooksScreen() {
 
 | Dossier | Contenu |
 |---|---|
-| `packages/` | `@daroms/theme` (thème depuis `brand.ts`), `@daroms/ui` (32 composants, 102 icônes Lucide, `CATALOG.md`), `@daroms/data` (Supabase, requêtes, erreurs, tables locales), `@daroms/lib` (formats, dates, zod, stockage, haptique), `@daroms/i18n`, `@daroms/app` (providers, gates, modules, layouts), `@daroms/config` |
+| `packages/` | `@daroms/theme` (thème depuis `brand.ts`), `@daroms/ui` (36 composants, 10 illustrations, 102 icônes Lucide, `CATALOG.md`), `@daroms/data` (Supabase, requêtes, erreurs, tables locales), `@daroms/lib` (formats, dates, zod, stockage, haptique), `@daroms/i18n`, `@daroms/app` (providers, gates, modules, layouts), `@daroms/config` |
 | `modules/` | `auth`, `onboarding`, `settings`, `payments` (RevenueCat), `push`, `analytics`, `ai-chat` (Claude en streaming), `camera` (Supabase Storage), `maps` |
 | `template/` | app de départ et 5 variantes : `list-detail`, `tracker`, `ai-chat`, `social`, `shop` (plus `blank`) |
 | `generators/` | gabarits d'écran, de table et de module |

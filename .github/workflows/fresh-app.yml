@@ -1,0 +1,54 @@
+# App neuve de bout en bout : `daroms new` avec le cœur du commit, puis `daroms doctor` complet (expo-doctor
+# compris) et les tests de l'app. Attrape ce que les tests du cœur ne voient pas : un correctif d'Expo qui
+# attend d'autres versions, un module qui ne s'installe plus. Chaque lundi, à la main, et sur les PR qui
+# touchent le gabarit, les modules, les paquets ou la CLI.
+name: fresh-app
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'template/**'
+      - 'modules/**'
+      - 'packages/**'
+      - 'generators/**'
+      - 'cli/**'
+      - 'package.json'
+      - 'bun.lock'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fresh-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  new-app:
+    name: daroms new, doctor, tests (${{ matrix.variant }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [blank, ai-chat]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - name: Installer le cœur
+        run: bun install --frozen-lockfile
+      - name: Créer une app neuve
+        run: bun cli/daroms.ts new ci-app --name "CI App" --variant ${{ matrix.variant }} --modules crash --dir "$RUNNER_TEMP" --copy --no-git
+      - name: Diagnostic complet (expo-doctor compris)
+        working-directory: ${{ runner.temp }}/ci-app
+        run: bun daroms doctor
+      - name: Tests de l'app
+        working-directory: ${{ runner.temp }}/ci-app
+        run: bun daroms test

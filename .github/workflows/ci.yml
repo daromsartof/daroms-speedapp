@@ -1,0 +1,56 @@
+# Intégration continue : chaque PR et chaque push sur main passent les mêmes contrôles que la publication
+# (types, lint, tests jest, CLI et hooks), plus la construction du site de doc et ses liens.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: tsc, eslint, tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - name: Installer
+        run: bun install --frozen-lockfile
+      - name: Contrôles (bun run check)
+        run: bun run check
+
+  docs:
+    name: site de doc
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      # le site importe packages/theme : le cœur s'installe aussi
+      - name: Installer le cœur
+        run: bun install --frozen-lockfile
+      - name: Installer le site
+        working-directory: docs
+        run: bun install --frozen-lockfile
+      - name: Construire et vérifier les liens
+        working-directory: docs
+        run: bun run check
