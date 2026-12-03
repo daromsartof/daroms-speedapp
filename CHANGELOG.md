@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.11.0 (2026-12-03)
+
+### Divers
+- contrôles sur chaque PR et app neuve chaque semaine ; doc : six valeurs de marque, limites connues
+
+### Nouveautés
+- cœur en lecture seule dans une app, push sur main refusé à l'agent
+
 ## v0.10.0 (2026-11-23)
 
 ### Corrections
