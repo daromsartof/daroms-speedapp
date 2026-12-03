@@ -56,7 +56,7 @@ export const SECTIONS: Section[] = [
     label: 'Explications',
     en: 'Explanations',
     summary: 'Pourquoi le framework est construit ainsi : architecture, couche IA, sécurité des données, Tamagui v3.',
-    items: ['explications/architecture', 'explications/couche-ia', 'explications/donnees-et-securite', 'explications/tamagui-v3'],
+    items: ['explications/architecture', 'explications/couche-ia', 'explications/donnees-et-securite', 'explications/tamagui-v3', 'explications/limites'],
   },
   {
     label: 'Agents IA',

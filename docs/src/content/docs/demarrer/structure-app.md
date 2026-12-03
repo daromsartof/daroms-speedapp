@@ -17,7 +17,7 @@ mon-app/
     lib/                   fonctions pures de l'app, testées
     types/db.ts            types Supabase générés (bun daroms db types)
     generated/             registre des modules, généré (ne pas éditer)
-  brand.ts                 5 valeurs de marque
+  brand.ts                 6 valeurs de marque
   app.manifest.ts          nom, identifiants, modules, onglets, écrans, monétisation
   app.config.ts            configuration Expo dérivée du manifest (withDaroms)
   app.spec.md              cahier de l'app (écrit par /daroms-idea) : source unique pour Claude

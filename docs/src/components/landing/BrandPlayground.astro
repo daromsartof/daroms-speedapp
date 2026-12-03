@@ -8,14 +8,15 @@ const selects = [
   { key: 'font', options: ['inter', 'system'], hint: 'Police embarquée ou police du système' },
   { key: 'radius', options: ['none', 'sm', 'md', 'lg', 'xl', 'full'], hint: 'Rayon de base des composants' },
   { key: 'tone', options: ['playful', 'pro', 'minimal'], hint: 'Ton : rayons, espacements, graisses, rebond, neutres' },
+  { key: 'direction', options: ['clean', 'editorial', 'soft', 'vivid'], hint: 'Direction : police des titres, dégradés, relief, halo' },
 ] as const
 ---
 
 <section class="playground" aria-labelledby="playground-title">
   <div class="pg-intro">
-    <h2 id="playground-title">Cinq valeurs, toute l’app suit</h2>
+    <h2 id="playground-title">Six valeurs, toute l’app suit</h2>
     <p>
-      Modifie <code>brand.ts</code> : palettes, clair et sombre, rayons, espacements et graisses sont recalculés par
+      Modifie <code>brand.ts</code> : palettes, clair et sombre, rayons, espacements, graisses, dégradés et police des titres sont recalculés par
       <code>@daroms/theme</code>, le même code que dans tes apps.
     </p>
   </div>
@@ -138,6 +139,7 @@ const selects = [
       font: data.get('font') as PreviewBrand['font'],
       radius: data.get('radius') as PreviewBrand['radius'],
       tone: data.get('tone') as PreviewBrand['tone'],
+      direction: data.get('direction') as PreviewBrand['direction'],
     }
   }
 

@@ -2,7 +2,7 @@
 
 App mobile Expo SDK 58 (Expo Router, React Native 0.88, New Architecture) + Tamagui v3 + Supabase.
 Objectif : livrer vite un code propre. Le cœur (`core/`, sous-module) fournit tout le répétitif ;
-l'app n'écrit que son spécifique. Ne jamais modifier `core/` depuis une app.
+l'app n'écrit que son spécifique. `core/` est en lecture seule (hook `daroms-core-lock`) ; jamais de push sur `main` : une branche puis une PR (hook `daroms-push-guard`).
 
 ## Priorités
 - Le code existant fait foi sur l'état du projet (fichiers, noms, API, conventions en place) : si une règle, un skill ou ce fichier décrit autre chose que ce qui existe, suivre le code, signaler l'écart en une ligne et proposer de mettre la règle à jour. Les interdits ci-dessous restent : un code qui les viole se corrige.
@@ -18,7 +18,7 @@ l'app n'écrit que son spécifique. Ne jamais modifier `core/` depuis une app.
 - `app/**` : routes minces, une ligne : `export { default } from '@/features/x/XScreen'`.
 - `src/features/<x>/` : `XScreen.tsx` (UI), `hooks.ts` (logique), `api.ts` (Supabase + TanStack Query), `schema.ts` (zod), `components/`.
 - `src/lib/` fonctions pures testées ; `src/types/db.ts` généré ; `src/generated/` généré (ne pas éditer).
-- `app.manifest.ts` (nom, modules, onglets, écrans) réécrit par la CLI ; `brand.ts` (5 valeurs de marque).
+- `app.manifest.ts` (nom, modules, onglets, écrans) réécrit par la CLI ; `brand.ts` (6 valeurs de marque, dont `direction`).
 - `locales/fr.json`, `locales/en.json` : mêmes clés partout.
 
 ## Règles non négociables (détail : `.claude/rules/`, chargé selon les fichiers)

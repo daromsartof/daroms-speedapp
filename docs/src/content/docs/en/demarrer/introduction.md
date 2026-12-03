@@ -13,7 +13,7 @@ The `daroms-speed-app` repository is a **versioned core**. Each app embeds it as
 
 | Provided by the core (`core/`) | Written in the app |
 |---|---|
-| Theme, 32 components, icons (`@daroms/ui`, `@daroms/theme`) | `brand.ts`: 5 brand values |
+| Theme, 36 components, illustrations, icons (`@daroms/ui`, `@daroms/theme`) | `brand.ts`: 6 brand values |
 | Supabase client, errors, queries (`@daroms/data`) | `src/features/<x>/`: screens, hooks, `api.ts` |
 | Modules: auth, payments, push, AI chat, maps... | `app.manifest.ts`: enabled modules, tabs |
 | Generators, `daroms` CLI, AI layer (`_ai/`) | `locales/*.json`, `supabase/migrations/` |

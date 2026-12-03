@@ -1,9 +1,9 @@
 ---
 title: Changer la marque
-description: Changer l'identité visuelle d'une app en modifiant les 5 valeurs de brand.ts, puis régénérer icône, splash et favicon.
+description: Changer l'identité visuelle d'une app en modifiant les 6 valeurs de brand.ts, puis régénérer icône, splash et favicon.
 ---
 
-## 1. Les 5 valeurs
+## 1. Les 6 valeurs
 
 ```ts
 // brand.ts
@@ -15,14 +15,15 @@ export default defineBrand({
   font: 'inter',      // 'inter' (embarquée) | 'system'
   radius: 'lg',       // 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
   tone: 'minimal',    // 'playful' | 'pro' | 'minimal'
+  direction: 'soft',  // 'clean' | 'editorial' | 'soft' | 'vivid'
 })
 ```
 
-Palettes 11 nuances, thèmes clair et sombre, sous-thèmes (`brand`, `soft`, `accent`, `highlight`, `success`, `warning`, `danger`, `destructive`), rayons, espacements, graisses et ressorts sont recalculés. Le détail du calcul : [Marque](/reference/marque/). Essayer sans app : l'éditeur de la [page d'accueil](/).
+Palettes 11 nuances, thèmes clair et sombre, sous-thèmes (`brand`, `soft`, `accent`, `highlight`, `success`, `warning`, `danger`, `destructive`), rayons, espacements, graisses et ressorts sont recalculés ; la direction change la police des titres, les dégradés, le relief des cartes et le halo des écrans d'accueil (`src/generated/fonts.ts` suit au prochain `daroms dev`, `shot` ou `doctor`). Le détail du calcul : [Marque](/reference/marque/). Essayer sans app : l'éditeur de la [page d'accueil](/).
 
 ## 2. L'icône
 
-Une app neuve part de son initiale sur l'aplat de `primary`. Pour une vraie icône, `daroms logo` construit des **directions** décrites dans `assets/source/logo.json` : des formes simples posées sur une grille de 48, combinées dans l'ordre. Une recette se place et se vérifie ; une courbe dessinée à main levée, non.
+Une app neuve part de son initiale sur le dégradé de la marque, avec reflet et ombre. Pour une vraie icône, `daroms logo` construit des **directions** décrites dans `assets/source/logo.json` : des formes simples posées sur une grille de 48, combinées dans l'ordre. Une recette se place et se vérifie ; une courbe dessinée à main levée, non.
 
 ```json
 { "directions": [
@@ -66,7 +67,7 @@ Méthode inspirée de [make-logo](https://github.com/arla6ka/design.how) (design
 
 Du plus large au plus local :
 
-1. **La marque** : les 5 valeurs de `brand.ts` changent tous les composants à la fois.
+1. **La marque** : les 6 valeurs de `brand.ts` changent tous les composants à la fois.
 2. **Les props et variantes** prévues : `Button variant="outline" size="md"`, `Card flat`, `Body tone="muted"`.
 3. **Les props de style** : chaque composant du catalogue qui a un conteneur (marqué « + props de style » dans `CATALOG.md`) accepte les props de style Tamagui à tokens, placées après ses valeurs par défaut :
    ```tsx

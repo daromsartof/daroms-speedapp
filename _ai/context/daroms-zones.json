@@ -15,7 +15,7 @@
     "brand.ts",
     "tamagui.config.ts"
    ],
-   "notes": "Changer brand.ts (5 valeurs) ; jamais de couleur en dur. /daroms-brand."
+   "notes": "Changer brand.ts (6 valeurs, dont direction) ; jamais de couleur en dur. /daroms-brand."
   },
   {
    "name": "design et inspiration",

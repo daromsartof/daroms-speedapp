@@ -30,7 +30,7 @@ Requirements: Bun >= 1.3, Node >= 22.18, Git, Python 3, and Expo Go on your phon
 | Steps | Skills | What happens |
 |---|---|---|
 | 1. Scope | `daroms new`, `/daroms-idea` | One command creates the whole app and shows the preview QR code; in the app, the agent writes the `app.spec.md` brief with you. |
-| 2-3. Design and model | `/daroms-inspire`, `/daroms-brand`, `/daroms-design`, `/daroms-data`, `/daroms-module` | References and a chosen direction, five values in `brand.ts`, six checked icon directions, wireframes per screen, then Supabase tables with RLS and modules. |
+| 2-3. Design and model | `/daroms-inspire`, `/daroms-brand`, `/daroms-design`, `/daroms-data`, `/daroms-module` | References and a chosen direction, six values in `brand.ts`, six checked icon directions, wireframes per screen, then Supabase tables with RLS and modules. |
 | 4-5. Build and verify | `/daroms-screen`, `/daroms-check`, `/daroms-polish` | Each screen is generated, then filled with `@daroms/ui`; hooks reject rule breaks, the render is measured and the polish scored out of 10. |
 | 6-9. Comply, publish, monitor | `/daroms-store`, `/daroms-promo`, `/daroms-build`, `/daroms-submit`, `/daroms-update` | Compliance, FR and EN store listing, promo video, EAS build and submission, crash reporting, then the bill: what the app cost in tokens and dollars. |
 
@@ -40,7 +40,7 @@ The full walkthrough, command by command: [From idea to published app](/en/demar
 
 | You need | The core gives you |
 |---|---|
-| Light and dark themes | `brand.ts` and its 5 values: 11-shade OKLCH palettes, 8 sub-themes, radii, spacing and springs derived from the tone. |
+| Light and dark themes | `brand.ts` and its 6 values: 11-shade OKLCH palettes, 8 sub-themes, radii, spacing and springs derived from the tone; heading font, gradients and depth derived from the art direction. |
 | Components | 32 `@daroms/ui` components with loading, empty, error, accessibility and haptics built in, and 102 Lucide icons. |
 | A data layer | `g table` writes the migration with RLS, the zod schema and TanStack Query hooks. With `--local`, the same hooks keep data on the device. |
 | Common features | 10 modules, one command each: auth, onboarding, settings, payments, push, analytics, crash, ai-chat, camera, maps. |

@@ -64,7 +64,7 @@ L'agent mène chaque étape, puis s'arrête et montre ce qu'il faut vérifier ; 
 | 4-5. Construire et vérifier | `/daroms-screen`, `/daroms-check`, `/daroms-polish` | écrans avec leurs 4 états, vérifications au vert, finition mesurée et notée |
 | 6-9. Conformité, publication, suivi | `/daroms-store`, `/daroms-promo`, `/daroms-build`, `/daroms-submit`, `/daroms-update` | politique de confidentialité et conformité, fiche FR/EN, captures aux tailles des stores, vidéo promo, build EAS, TestFlight et piste interne, suivi des plantages, puis `app.cost.md` |
 
-25 skills, 3 sous-agents (designer, reviewer, store) et 8 hooks (synchronisation, routeur de contexte, vérification des règles, typecheck, protection de `.env`, paquets npm vérifiés, validation manuelle des étapes, statistiques de tokens). La méthode [ECC](https://ecc.tools) est embarquée : `ecc-tdd-workflow`, `ecc-security-review`, `ecc-accessibility` et `ecc-typescript-patterns`, figés dans le cœur et traduits vers les commandes daroms par `daroms-ecc`. Détail : [skills](https://daromsartof.github.io/daroms-speedapp/reference/skills/), [hooks](https://daromsartof.github.io/daroms-speedapp/reference/hooks/).
+25 skills, 3 sous-agents (designer, reviewer, store) et 10 hooks (synchronisation, routeur de contexte, vérification des règles, typecheck, protection de `.env`, paquets npm vérifiés, cœur en lecture seule, push sur main refusé, validation manuelle des étapes, statistiques de tokens). La méthode [ECC](https://ecc.tools) est embarquée : `ecc-tdd-workflow`, `ecc-security-review`, `ecc-accessibility` et `ecc-typescript-patterns`, figés dans le cœur et traduits vers les commandes daroms par `daroms-ecc`. Détail : [skills](https://daromsartof.github.io/daroms-speedapp/reference/skills/), [hooks](https://daromsartof.github.io/daroms-speedapp/reference/hooks/).
 
 ## Exemple : une table et son écran
 
@@ -101,7 +101,7 @@ export default function BooksScreen() {
 
 | Dossier | Contenu |
 |---|---|
-| `packages/` | `@daroms/theme` (thème depuis `brand.ts`), `@daroms/ui` (32 composants, 102 icônes Lucide, `CATALOG.md`), `@daroms/data` (Supabase, requêtes, erreurs, tables locales), `@daroms/lib` (formats, dates, zod, stockage, haptique), `@daroms/i18n`, `@daroms/app` (providers, gates, modules, layouts), `@daroms/config` |
+| `packages/` | `@daroms/theme` (thème depuis `brand.ts`), `@daroms/ui` (36 composants, 10 illustrations, 102 icônes Lucide, `CATALOG.md`), `@daroms/data` (Supabase, requêtes, erreurs, tables locales), `@daroms/lib` (formats, dates, zod, stockage, haptique), `@daroms/i18n`, `@daroms/app` (providers, gates, modules, layouts), `@daroms/config` |
 | `modules/` | `auth`, `onboarding`, `settings`, `payments` (RevenueCat), `push`, `analytics`, `ai-chat` (Claude en streaming), `camera` (Supabase Storage), `maps` |
 | `template/` | app de départ et 5 variantes : `list-detail`, `tracker`, `ai-chat`, `social`, `shop` (plus `blank`) |
 | `generators/` | gabarits d'écran, de table et de module |
